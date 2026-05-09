@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Page</title>
+    <script src="https://cdn.tailwindcss.com"></script> 
+
+</head>
+<body class="animated-bg text-slate-900 min-h-screen flex items-center justify-center p-6 md:p-12 font-sans selection:bg-indigo-500/10">
+
+    <div class="w-full max-w-2xl mx-auto relative">
+        
+        <header class="mb-12 text-center">
+            
+            <h1 class="text-5xl md:text-6xl font-black text-slate-900 tracking-tighter mb-4">
+                Lets<span class="bg-gradient-to-r from-indigo-600 to-fuchsia-600 bg-clip-text text-transparent">Edit</span>
+            </h1>
+            <div class="flex items-center justify-center gap-3 text-slate-400">
+                <span class="h-[1px] w-8 bg-slate-200"></span>
+                <p class="font-bold tracking-[0.2em] text-[11px] uppercase">Edit in your way</p>
+                <span class="h-[1px] w-8 bg-slate-200"></span>
+            </div>
+        </header>
+
+        <div class="bg-white/80 backdrop-blur-xl p-10 md:p-16 rounded-[3.5rem] shadow-[0_40px_100px_-20px_rgba(0,0,0,0.08)] border border-white relative overflow-hidden">
+            
+            <div class="absolute -top-10 -right-10 w-32 h-32 bg-indigo-500/5 rounded-full blur-3xl"></div>
+
+            <form id="userForm" class="space-y-10 relative z-10" action="/update/<%= user._id%>" method="post">
+                
+                <div class="space-y-8">
+                    <div class="group">
+                        <div class="flex justify-between items-center mb-3 px-2">
+                            <label class="text-[12px] font-black text-slate-500 uppercase tracking-widest group-focus-within:text-indigo-600 transition-colors">
+                                Full Name
+                            </label>
+                            <span class="text-[10px] text-slate-300 font-bold tracking-tighter">Required</span>
+                        </div>
+                        <input value="<%= user.name %>" name="name" type="text" placeholder="e.g. Hooria" required 
+                            class="w-full bg-slate-50/50 border-2 border-slate-100 rounded-2xl px-8 py-5.5 text-base font-semibold outline-none focus:bg-white focus:border-indigo-500 focus:ring-8 focus:ring-indigo-500/5 transition-all duration-300 placeholder:text-slate-300 shadow-sm">
+                    </div>
+
+                    <div class="group">
+                        <div class="flex justify-between items-center mb-3 px-2">
+                            <label class="text-[12px] font-black text-slate-500 uppercase tracking-widest group-focus-within:text-indigo-600 transition-colors">
+                                Email Address
+                            </label>
+                        </div>
+                        <input value="<%= user.email %>" id="userEmail" name="email" placeholder="hello@domain.com" required 
+                            class="w-full bg-slate-50/50 border-2 border-slate-100 rounded-2xl px-8 py-5.5 text-base font-semibold outline-none focus:bg-white focus:border-indigo-500 focus:ring-8 focus:ring-indigo-500/5 transition-all duration-300 placeholder:text-slate-300 shadow-sm">
+                    </div>
+
+                    <div class="group">
+                        <div class="flex justify-between items-center mb-3 px-2">
+                            <label class="text-[12px] font-black text-slate-500 uppercase tracking-widest group-focus-within:text-indigo-600 transition-colors">
+                                Profile Picture URL
+                            </label>
+                        </div>
+                        <input value="<%= user.img %>" name="img" id="userImage" type="url" placeholder="https://unsplash.com/photos/..." required 
+                            class="w-full bg-slate-50/50 border-2 border-slate-100 rounded-2xl px-8 py-5.5 text-base font-semibold outline-none focus:bg-white focus:border-indigo-500 focus:ring-8 focus:ring-indigo-500/5 transition-all duration-300 placeholder:text-slate-300 shadow-sm">
+                    </div>
+                </div>
+                
+                <input value="update user" type="submit"
+                    class="w-full bg-slate-950 hover:bg-indigo-600 text-white font-black py-6 rounded-2xl transition-all duration-500 active:scale-[0.97] shadow-[0_20px_40px_-10px_rgba(0,0,0,0.2)] hover:shadow-indigo-500/20 text-xs uppercase tracking-[0.3em] mt-6">
+                </input>
+
+            </form>
+
+        </div>
+
+        
+    </div>
+
+    
+</body>
+</html>

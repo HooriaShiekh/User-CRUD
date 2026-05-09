@@ -1,0 +1,19 @@
+mango db connection
+mango db installation
+cheking:
+schema 
+model 
+CRUD
+
+MANGOOSE:
+mangoose help us to talk mangodb server to node server
+
+schema is metho dthat takes an object
+without model you dont do crud perform .
+the name w pass is model its plural version make 
+mongoose ka code is asyncronus
+
+let userCreate = await userModel.findOneUpdate(findone,update.new:true)
+
+findone ik object dega
+find hamy array dega
